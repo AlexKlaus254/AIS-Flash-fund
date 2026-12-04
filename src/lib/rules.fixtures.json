@@ -1,0 +1,56 @@
+{
+  "$comment": "Shared cases for src/lib/rules.ts and its Postgres port (app.* functions). Run `bun run db:gen-tests` after editing.",
+  "budget": [
+    { "target": 49.99, "valid": false },
+    { "target": 50, "valid": true },
+    { "target": 1234.56, "valid": true },
+    { "target": 10000, "valid": true },
+    { "target": 10000.01, "valid": false },
+    { "target": 0, "valid": false },
+    { "target": -100, "valid": false }
+  ],
+  "deadlineDays": [
+    { "days": 6, "valid": false },
+    { "days": 7, "valid": true },
+    { "days": 30, "valid": true },
+    { "days": 60, "valid": true },
+    { "days": 61, "valid": false }
+  ],
+  "maxPledge": [
+    { "target": 50, "max": 10 },
+    { "target": 1000, "max": 200 },
+    { "target": 1234.56, "max": 246.91 },
+    { "target": 10000, "max": 2000 },
+    { "target": 333, "max": 66.6 }
+  ],
+  "pledgeAmount": [
+    { "amount": 0, "target": 1000, "already": 0, "result": "invalid" },
+    { "amount": -5, "target": 1000, "already": 0, "result": "invalid" },
+    { "amount": 9.99, "target": 1000, "already": 0, "result": "below_min" },
+    { "amount": 10, "target": 1000, "already": 0, "result": "ok" },
+    { "amount": 200, "target": 1000, "already": 0, "result": "ok" },
+    { "amount": 200.01, "target": 1000, "already": 0, "result": "above_cap" },
+    { "amount": 50, "target": 1000, "already": 150, "result": "ok" },
+    { "amount": 60, "target": 1000, "already": 150, "result": "above_cap" },
+    { "amount": 10, "target": 1000, "already": 200, "result": "above_cap" },
+    { "amount": 10, "target": 50, "already": 0, "result": "ok" },
+    { "amount": 10.01, "target": 50, "already": 0, "result": "above_cap" },
+    { "amount": 246.91, "target": 1234.56, "already": 0, "result": "ok" },
+    { "amount": 246.92, "target": 1234.56, "already": 0, "result": "above_cap" }
+  ],
+  "budgetItems": [
+    { "amounts": [600, 400], "target": 1000, "match": true },
+    { "amounts": [600], "target": 1000, "match": false },
+    { "amounts": [], "target": 0, "match": false },
+    { "amounts": [0.1, 0.2], "target": 0.3, "match": true },
+    { "amounts": [333.33, 333.33, 333.34], "target": 1000, "match": true },
+    { "amounts": [500, 500.01], "target": 1000, "match": false }
+  ],
+  "qualifies": [
+    { "donors": 5, "regions": 5, "qualifies": true },
+    { "donors": 9, "regions": 6, "qualifies": true },
+    { "donors": 5, "regions": 4, "qualifies": false },
+    { "donors": 4, "regions": 4, "qualifies": false },
+    { "donors": 0, "regions": 0, "qualifies": false }
+  ]
+}
