@@ -1,4 +1,5 @@
 # AIS Flash Fund
+## Link: https://alexklaus254-safety-spark-fund.aisflashfund.workers.dev/welcome
 
 **Small, fast funding for AI safety.** The conference trip, the GPU hours, the course or the experiment that's holding a good idea back.
 
